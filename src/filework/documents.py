@@ -110,7 +110,7 @@ class Workspace:
             return None
         values = {}
         for key, label in FIELDS.items():
-            matches = re.findall(rf"(?im)^\s*{label}\s*:\s*([^\r\n]+)", text)
+            matches = re.findall(rf"(?im)^[ \t]*{label}[ \t]*:[ \t]*(\S[^\r\n]*)", text)
             if len(matches) != 1:
                 raise DocumentError(f"{name}: expected exactly one {key} field.")
             values[key] = matches[0].strip()
@@ -121,7 +121,7 @@ class Workspace:
         values["currency"] = values["currency"].upper()
         if not re.fullmatch(r"[A-Z]{3}", values["currency"]):
             raise DocumentError(f"{name}: currency must be a three-letter code.")
-        # Explicit decimal-point format; never silently reinterpret decimal commas.
+        # Commas are thousands separators.
         raw = values["total"]
         if not re.fullmatch(r"(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?", raw):
             raise DocumentError(f"{name}: total must be a non-negative decimal, e.g. 1,200.50.")
