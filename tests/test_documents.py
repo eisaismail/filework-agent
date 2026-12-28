@@ -1,4 +1,3 @@
-from pathlib import Path
 
 import pytest
 
@@ -57,3 +56,11 @@ def test_empty_pdf_rejected(tmp_path):
         writer.write(stream)
     with pytest.raises(DocumentError, match="OCR"):
         Workspace(tmp_path).read("scan.pdf")
+
+
+@pytest.mark.parametrize("value", ["INV-1", "Alder", "2026-03-12", "EUR", "1,200.50"])
+def test_blank_field_cannot_consume_next_line(workspace, value):
+    path = workspace.root / "invoice.txt"
+    path.write_text(TEXT.replace(value, "  "), encoding="utf-8")
+    with pytest.raises(DocumentError):
+        workspace.invoice("invoice.txt")
