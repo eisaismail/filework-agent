@@ -5,7 +5,7 @@ import pytest
 
 from filework.agent import run
 from filework.documents import DocumentError, Workspace
-from filework.tools import Tools, write_report
+from filework.tools import write_report
 
 TEXT = "Invoice ID: INV-1\nSupplier: Alder\nDate: 2026-03-12\nCurrency: EUR\nTotal: 10.25\n"
 
